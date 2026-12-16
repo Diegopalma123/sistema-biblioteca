@@ -18,5 +18,14 @@ pipeline {
                 '''
             }
         }
+
+        stage('Test') {
+            steps {
+                bat '''
+                    .venv-ci\\Scripts\\python.exe -m unittest discover -s tests -v
+                    if errorlevel 1 exit /b 1
+                '''
+            }
+        }
     }
 }
