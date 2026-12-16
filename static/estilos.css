@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f4f6fb;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+}
+
+.contenedor {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+.encabezado {
+  padding: 54px 0;
+  background-color: #1e3a5f;
+  color: white;
+}
+
+.etiqueta {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #b7d8ff;
+}
+
+.encabezado h1 {
+  margin: 12px 0 8px;
+  font-size: 36px;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #d8e8fa;
+}
+
+.bienvenida {
+  margin: 40px 0 24px;
+}
+
+.bienvenida h2 {
+  margin-bottom: 8px;
+}
+
+.bienvenida p,
+.tarjeta p {
+  color: #5b6472;
+  line-height: 1.5;
+}
+
+.modulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.tarjeta {
+  padding: 24px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.tarjeta h3 {
+  margin: 14px 0 8px;
+}
+
+.icono {
+  font-size: 30px;
+}
+
+.nota {
+  margin-top: 24px;
+  color: #6b7280;
+  font-size: 14px;
+}
+.enlace-modulo,
+.enlace-volver {
+  color: #24558a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.enlace-modulo:hover,
+.enlace-volver:hover {
+  text-decoration: underline;
+}
+
+.enlace-volver {
+  display: inline-block;
+  margin-top: 30px;
+}
+
+.panel {
+  margin: 24px 0;
+  padding: 28px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.texto-secundario,
+.aviso {
+  color: #5b6472;
+  line-height: 1.5;
+}
+
+.campo {
+  margin: 18px 0;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+.campo input {
+  width: 100%;
+  max-width: 500px;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.boton {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #1e3a5f;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.aviso {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background-color: #f4f6fb;
+}
+
+.mensaje-error {
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+.campo select {
+  width: 100%;
+  max-width: 500px;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: white;
+  font: inherit;
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Biblioteca</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='estilos.css') }}"
+    />
+  </head>
+  <body>
+    <header class="encabezado">
+      <div class="contenedor">
+        <span class="etiqueta">PROYECTO GRUPAL</span>
+        <h1>Sistema de Biblioteca</h1>
+        <p>Gestión sencilla de libros y préstamos.</p>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="bienvenida">
+        <h2>Bienvenido</h2>
+        <p>
+          Desde este sistema podrás consultar libros, registrar personas y
+          administrar préstamos y devoluciones.
+        </p>
+      </section>
+
+      <section class="modulos" aria-label="Módulos del sistema">
+        <article class="tarjeta">
+          <span class="icono">📚</span>
+          <h3>Libros</h3>
+          <p>Registra y consulta los libros de la biblioteca.</p>
+          <a class="enlace-modulo" href="{{ url_for('libros') }}">
+            Ir a libros →
+          </a>
+        </article>
+
+        <article class="tarjeta">
+          <span class="icono">👥</span>
+          <h3>Personas</h3>
+          <p>Administra las personas que solicitan libros.</p>
+        </article>
+
+        <article class="tarjeta">
+          <span class="icono">📖</span>
+          <h3>Préstamos</h3>
+          <p>Registra préstamos y revisa cuáles están activos.</p>
+        </article>
+
+        <article class="tarjeta">
+          <span class="icono">↩️</span>
+          <h3>Devoluciones</h3>
+          <p>Registra la entrega de los libros prestados.</p>
+        </article>
+      </section>
+
+      <p class="nota">
+        Los módulos se habilitarán mientras avancemos en el desarrollo.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# Entorno virtual
+.venv/
+
+# Archivos generados por Python
+__pycache__/
+*.py[cod]
+
+# Base de datos y archivos locales de Flask
+instance/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Configuración local del editor
+.vscode/
+
+# Archivos temporales de pruebas
+.pytest_cache/
+.coverage
