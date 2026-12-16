@@ -19,3 +19,5 @@ instance/
 # Archivos temporales de pruebas
 .pytest_cache/
 .coverage
+
+.venv-ci/
