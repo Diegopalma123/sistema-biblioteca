@@ -8,10 +8,19 @@ app = Flask(__name__)
 
 # Por ahora guardaremos los datos en una base local.
 # Más adelante configuraremos PostgreSQL en la nube.
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
-    "DATABASE_URL",
-    "sqlite:///biblioteca.db",
-)
+database_url = os.environ.get("DATABASE_URL", "sqlite:///biblioteca.db")
+
+# Indica a SQLAlchemy que use psycopg cuando la base sea PostgreSQL.
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
+        "postgresql://",
+        "postgresql+psycopg://",
+        1,
+    )
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 db = SQLAlchemy(app)
 
 
