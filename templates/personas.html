@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personas | Sistema de Biblioteca</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='estilos.css') }}"
+    />
+  </head>
+  <body>
+    <header class="encabezado">
+      <div class="contenedor">
+        <span class="etiqueta">SISTEMA DE BIBLIOTECA</span>
+        <h1>Personas</h1>
+        <p>Registro de personas que solicitan libros.</p>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <a class="enlace-volver" href="{{ url_for('inicio') }}">
+        ← Volver al inicio
+      </a>
+
+      <section class="panel">
+        <h2>Registrar una persona</h2>
+
+        <p class="texto-secundario">Completa los datos de la persona.</p>
+
+        {% if error %}
+        <p class="mensaje-error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('personas') }}">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              maxlength="150"
+              placeholder="Ejemplo: Ana Pérez"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="identificacion">Identificación</label>
+            <input
+              type="text"
+              id="identificacion"
+              name="identificacion"
+              maxlength="30"
+              placeholder="Ejemplo: TEST001"
+              required
+            />
+          </div>
+
+          <button type="submit" class="boton">Registrar persona</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Personas registradas</h2>
+
+        {% if personas %}
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Identificación</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for persona in personas %}
+              <tr>
+                <td>{{ persona.nombre }}</td>
+                <td>{{ persona.identificacion }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="texto-secundario">Todavía no hay personas registradas.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

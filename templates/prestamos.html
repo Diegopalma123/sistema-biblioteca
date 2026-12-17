@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos | Sistema de Biblioteca</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='estilos.css') }}"
+    >
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <span class="etiqueta">SISTEMA DE BIBLIOTECA</span>
+            <h1>Préstamos</h1>
+            <p>Registra y consulta los préstamos activos.</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <a class="enlace-volver" href="{{ url_for('inicio') }}">
+            ← Volver al inicio
+        </a>
+
+        <section class="panel">
+            <h2>Registrar un préstamo</h2>
+
+            {% if error %}
+                <p class="mensaje-error" role="alert">{{ error }}</p>
+            {% endif %}
+
+            {% if not libros or not personas %}
+                <p class="aviso">
+                    Para registrar un préstamo, primero necesitas registrar
+                    al menos un libro y una persona.
+                </p>
+            {% else %}
+                <form method="post" action="{{ url_for('prestamos') }}">
+                    <div class="campo">
+                        <label for="persona_id">Persona</label>
+
+                        <select id="persona_id" name="persona_id" required>
+                            <option value="">Selecciona una persona</option>
+
+                            {% for persona in personas %}
+                                <option value="{{ persona.id }}">
+                                    {{ persona.nombre }} — {{ persona.identificacion }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="libro_id">Libro</label>
+
+                        <select id="libro_id" name="libro_id" required>
+                            <option value="">Selecciona un libro</option>
+
+                            {% for libro in libros %}
+                                <option
+                                    value="{{ libro.id }}"
+                                    {% if libro.cantidad_disponible < 1 %}
+                                        disabled
+                                    {% endif %}
+                                >
+                                    {{ libro.titulo }}
+                                    — disponibles: {{ libro.cantidad_disponible }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="boton">
+                        Registrar préstamo
+                    </button>
+                </form>
+            {% endif %}
+        </section>
+
+        <section class="panel">
+            <h2>Préstamos activos</h2>
+
+            {% if prestamos %}
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Libro</th>
+                                <th>Persona</th>
+                                <th>Fecha de préstamo</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for prestamo in prestamos %}
+                                <tr>
+                                    <td>{{ prestamo.libro.titulo }}</td>
+                                    <td>{{ prestamo.persona.nombre }}</td>
+                                    <td>
+                                        {{ prestamo.fecha_prestamo.strftime('%d/%m/%Y %H:%M') }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="texto-secundario">
+                    Todavía no hay préstamos activos.
+                </p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
