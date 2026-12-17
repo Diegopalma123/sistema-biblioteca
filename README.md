@@ -171,5 +171,3 @@ El `Jenkinsfile` contiene la dirección del destinatario del proyecto y usa `ema
 - **GitHub no activa Jenkins:** verifica el disparador, la URL del túnel, `Recent Deliveries` y que Jenkins y el túnel sigan activos.
 - **No se publica en Render:** revisa las etapas del pipeline, las credenciales, el identificador del servicio y los logs sin mostrar secretos.
 - **No llega el correo:** revisa el complemento, SMTP, TLS, la contraseña de aplicación y la carpeta de spam.
-
-La aplicación y el repositorio son un proyecto académico de prueba; las instrucciones de instalación y los planes de los servicios pueden cambiar, por lo que se deben comprobar en la documentación oficial.
