@@ -39,3 +39,8 @@ en una siguiente versión.
 
 El proyecto utiliza ramas y pull requests para revisar e integrar
 los cambios de los integrantes.
+
+## Automatización
+
+El proyecto utiliza Jenkins para preparar la aplicación,
+ejecutar pruebas y desplegarla en Render.
