@@ -58,4 +58,22 @@ pipeline {
             }
         }
     }
+        post {
+        always {
+            emailext(
+                to: 'diegito.palma1245@gmail.com',
+                subject: "Biblioteca: ${currentBuild.currentResult} - ejecución #${env.BUILD_NUMBER}",
+                body: """Hola,
+
+El pipeline del Sistema de Biblioteca ha finalizado.
+
+Resultado: ${currentBuild.currentResult}
+Ejecución: #${env.BUILD_NUMBER}
+Proyecto: ${env.JOB_NAME}
+
+Puedes revisar el detalle en Jenkins.
+"""
+            )
+        }
+    }
 }
