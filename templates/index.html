@@ -41,18 +41,27 @@
           <span class="icono">👥</span>
           <h3>Personas</h3>
           <p>Administra las personas que solicitan libros.</p>
+          <a class="enlace-modulo" href="{{ url_for('personas') }}">
+            Ir a personas →
+          </a>
         </article>
 
         <article class="tarjeta">
           <span class="icono">📖</span>
           <h3>Préstamos</h3>
           <p>Registra préstamos y revisa cuáles están activos.</p>
+          <a class="enlace-modulo" href="{{ url_for('prestamos') }}">
+            Ir a préstamos →
+          </a>
         </article>
 
         <article class="tarjeta">
           <span class="icono">↩️</span>
           <h3>Devoluciones</h3>
           <p>Registra la entrega de los libros prestados.</p>
+          <a class="enlace-modulo" href="{{ url_for('devoluciones') }}">
+            Ir a devoluciones →
+          </a>
         </article>
       </section>
 

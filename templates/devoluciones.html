@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devoluciones | Sistema de Biblioteca</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='estilos.css') }}"
+    />
+  </head>
+  <body>
+    <header class="encabezado">
+      <div class="contenedor">
+        <span class="etiqueta">SISTEMA DE BIBLIOTECA</span>
+        <h1>Devoluciones</h1>
+        <p>Registra la devolución de libros prestados.</p>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <a class="enlace-volver" href="{{ url_for('inicio') }}">
+        ← Volver al inicio
+      </a>
+
+      <section class="panel">
+        <h2>Préstamos pendientes de devolución</h2>
+
+        {% if prestamos %}
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Libro</th>
+                <th>Persona</th>
+                <th>Fecha de préstamo</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for prestamo in prestamos %}
+              <tr>
+                <td>{{ prestamo.libro.titulo }}</td>
+                <td>{{ prestamo.persona.nombre }}</td>
+                <td>
+                  {{ prestamo.fecha_prestamo.strftime('%d/%m/%Y %H:%M') }}
+                </td>
+                <td>
+                  <form
+                    method="post"
+                    action="{{ url_for('registrar_devolucion', prestamo_id=prestamo.id) }}"
+                  >
+                    <button type="submit" class="boton">
+                      Registrar devolución
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="texto-secundario">
+          No hay préstamos pendientes de devolución.
+        </p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
